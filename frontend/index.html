@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FYP Project Suggestion System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 FYP Project Suggestion System</h1>
+            <p class="subtitle">Get personalized Final Year Project suggestions based on your interests</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <label for="interests">Describe your interests (e.g., "web development, machine learning, mobile apps"):</label>
+                <textarea 
+                    id="interests" 
+                    placeholder="Enter your interests here... For example: I'm interested in web development, REST APIs, and cloud computing"
+                    rows="4"
+                ></textarea>
+                
+                <div class="controls">
+                    <label for="numSuggestions">Number of suggestions:</label>
+                    <select id="numSuggestions">
+                        <option value="3">3</option>
+                        <option value="5" selected>5</option>
+                        <option value="7">7</option>
+                        <option value="10">10</option>
+                    </select>
+                    
+                    <button id="suggestBtn" onclick="getSuggestions()">Get Suggestions</button>
+                </div>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Generating project suggestions...</p>
+            </div>
+
+            <div id="results" class="results hidden">
+                <h2>Suggested Projects</h2>
+                <div id="suggestionsList"></div>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
